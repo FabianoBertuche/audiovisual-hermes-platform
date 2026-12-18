@@ -330,15 +330,17 @@ class Project:
             "total_duration": _timeline_duration(data),
         }
         self.manifest.setdefault("timelines", []).append(summary)
-        self.manifest.setdefault("versions", []).append(
-            version_record(
-                project_id=self.project_id,
-                kind="timeline",
-                artifact=path,
-                version=data["version"],
-                metadata={"timeline_id": timeline_id, "sha256": summary["sha256"]},
-            )
+        timeline_record = version_record(
+            project_id=self.project_id,
+            kind="timeline",
+            artifact=path,
+            version=data["version"],
+            metadata={"timeline_id": timeline_id, "sha256": summary["sha256"]},
         )
+        # Schema do projeto: `versions` é lista de strings (ids). Detalhes completos
+        # ficam em version_records, sem violar o contrato.
+        self.manifest.setdefault("versions", []).append(timeline_record["version_id"])
+        self.manifest.setdefault("version_records", []).append(timeline_record)
         self._timeline_id = timeline_id
         self.save()
         return data
@@ -432,7 +434,13 @@ class Project:
         finally:
             conn.close()
 
-        version_number = len([item for item in self.manifest.get("versions") or [] if item.get("kind") == "render"]) + 1
+        version_number = len(
+            [
+                item
+                for item in self.manifest.get("version_records") or []
+                if item.get("kind") == "render"
+            ]
+        ) + 1
         record = version_record(
             project_id=self.project_id,
             kind="render",
@@ -446,7 +454,8 @@ class Project:
                 "timeline_version": timeline["version"],
             },
         )
-        self.manifest.setdefault("versions", []).append(record)
+        self.manifest.setdefault("versions", []).append(record["version_id"])
+        self.manifest.setdefault("version_records", []).append(record)
         self.manifest.setdefault("renders", []).append(
             {
                 "id": render_id,

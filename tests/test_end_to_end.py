@@ -67,7 +67,7 @@ class EndToEndTests(unittest.TestCase):
         self.assertEqual(self.report["profile"]["height"], 240)
 
     def test_versions_are_recorded(self):
-        kinds = {item["kind"] for item in self.project.manifest["versions"]}
+        kinds = {item["kind"] for item in self.project.manifest.get("version_records", [])}
         self.assertIn("timeline", kinds)
         self.assertIn("render", kinds)
         timelines = self.project.list_timelines()
