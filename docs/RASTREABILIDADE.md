@@ -62,3 +62,12 @@
 Fornecedores são intercambiáveis por spec, mas esta entrega não chama geradores pagos:
 consistência, institucional, locução multilíngue, trilha com direitos e fallback ficam
 para a integração de fornecedores (fora do núcleo testado aqui).
+
+## Extensão: texto -> vídeo (`brief-to-video`)
+
+- `avp/brief_video.py`, comando `avp brief-to-video`, testes em `tests/test_brief_video.py`.
+- Entrada: JSON com cenas (`headline`, `text`, `seconds`, `color`); saída: MP4.
+- Narração pt-BR via pyttsx3/SAPI (Maria) quando disponível; cenas geradas no FFmpeg
+  (cor + título + texto); concatenação e QA automático.
+- Não usa mídia de entrada. Não gera imagem/vídeo IA: para fotorrealismo/B-roll, provider
+  opcional. Pausas longas podem gerar `needs_review` (revisão humana), não falha.

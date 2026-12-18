@@ -159,6 +159,13 @@ def _build_parser() -> argparse.ArgumentParser:
     p_pub.add_argument("--artifact", default=None, help="SHA-256 ou caminho (padrão: último render)")
     p_pub.add_argument("--execute", action="store_true", help="Tentar publicação real (exige sender configurado)")
 
+# ------------------------------------------------------------ brief -> video
+    p_brief = sub.add_parser("brief-to-video", help="Criar vídeo a partir de script em texto")
+    p_brief.add_argument("--script", required=True, help="JSON com cenas (headline/text/seconds/color)")
+    p_brief.add_argument("--out", required=True, help="Saída .mp4")
+    p_brief.add_argument("--voice", choices=("auto", "on", "off"), default="auto")
+    p_brief.add_argument("--rate", type=int, default=175, help="Velocidade da narração")
+
     # ---------------------------------------------------------------- analyze
     p_an = sub.add_parser("analyze", help="Analisar mídia (FFprobe/áudio/cenas/quadros)")
     p_an.add_argument("--input", required=True)
@@ -437,6 +444,28 @@ def _cmd_publish(args: argparse.Namespace) -> int:
     return 0
 
 
+def _cmd_brief_video(args: argparse.Namespace) -> int:
+    from .brief_video import render_brief_video
+    from .qa import qa_exit_code
+
+    result = render_brief_video(args.script, args.out, voice=args.voice, rate=args.rate)
+    qa = result.get("qa_report") or {}
+    _print(
+        {
+            "output": result["output"],
+            "sha256": result["sha256"],
+            "duration": result["duration"],
+            "scenes": result["scenes"],
+            "voice": result["voice"],
+            "warnings": result.get("warnings") or [],
+            "qa_status": result.get("qa_status"),
+            "qa_summary": qa.get("summary"),
+            "qa_warnings": [w.get("name") for w in qa.get("warnings", [])],
+        }
+    )
+    return qa_exit_code(result.get("qa_status") or "failed")
+
+
 def _cmd_analyze(args: argparse.Namespace) -> int:
     from .analysis import analyze_media
 
@@ -497,6 +526,7 @@ def main(argv: Sequence[str] | None = None) -> int:
         "approve": _cmd_approve,
         "reject": _cmd_reject,
         "publish": _cmd_publish,
+        "brief-to-video": _cmd_brief_video,
         "analyze": _cmd_analyze,
         "audit": _cmd_audit,
         "versions": _cmd_versions,

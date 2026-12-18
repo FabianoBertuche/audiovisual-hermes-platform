@@ -39,6 +39,7 @@ entrega o **núcleo executável** dessa proposta:
 | Persistência SQLite (13 tabelas do spec) | Implementado | `avp/db.py` |
 | Gates de aprovação + auditoria + publicação bloqueada | Implementado | testes de aprovação e e2e |
 | Análise de mídia (FFprobe, áudio, cortes, quadros, índice) | Implementado | `avp/analysis.py` |
+| Vídeo a partir de texto (`brief-to-video`) | Implementado | Narração pt-BR + cenas geradas + QA; sem vídeo/áudio de entrada |
 | Transcrição Whisper.cpp | Opcional | só com binário + modelo; sem dependência oculta |
 | Adaptador Melvynx | Contrato definido, não executável | sem CLI pública verificada; FFmpeg assume |
 | Publicação real (upload) | Não implementada | exige sender/credencial; padrão é dry-run |
@@ -133,6 +134,29 @@ saída úteis: `0` ok, `1` erro/bloqueio, `2` QA com `needs_review`.
    que liberaram (tabela `audit_logs`).
 
 ---
+
+### Criar vídeo do zero (só texto)
+
+O agente escreve o roteiro; este comando produz o vídeo sem você enviar mídia:
+
+```json
+{
+  "title": "Meditação para iniciantes",
+  "width": 1080, "height": 1920, "fps": 30,
+  "scenes": [
+    {"headline": "Meditação", "text": "Sente-se confortavelmente, com os pés no chão.", "seconds": 9, "color": "#1b263b"}
+  ]
+}
+```
+
+```bash
+avp brief-to-video --script script.json --out reel.mp4 --voice auto
+```
+
+Gera narração pt-BR (Microsoft Maria), cenas com FFmpeg (cor + texto), concatena e roda QA.
+Limite: é gráfico/motion graphics; para cenas fotorrealistas ou B-roll, integre um provider
+de imagem/vídeo (opcional). Pausas longas de silêncio podem resultar em `needs_review`,
+que é o gate correto para revisão humana.
 
 ## Testes
 
