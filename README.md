@@ -128,7 +128,7 @@ saída úteis: `0` ok, `1` erro/bloqueio, `2` QA com `needs_review`.
    movida/renomeada/sobrescrita (testado).
 4. **Versões**: timeline e render têm SHA-256; aprovado não é editado silenciosamente
    (nova versão).
-5. **QA ≠ aprovação**: `needs_review` permite entrega interna e bloqueia publicação.
+5. **QA ≠ aprovação**: `needs_review` permite entrega interna e bloqueia publicação; a CLI também exige QA `success` para o exato artefato antes de publicar.
 6. **Auditoria**: quem solicitou, quem executou, qual ferramenta, arquivos e aprovação
    que liberaram (tabela `audit_logs`).
 

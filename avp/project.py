@@ -523,16 +523,18 @@ class Project:
 
         quality_dir = self.project_dir / "08_QUALITY"
         quality_dir.mkdir(parents=True, exist_ok=True)
-        digest = sha256_file(video_path)[:12]
+        video_sha = sha256_file(video_path)
+        digest = video_sha[:12]
         report_path = quality_dir / f"qa_{digest}.json"
         report["report_file"] = str(report_path)
+        report["sha256"] = video_sha
         report_path.write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8")
         self.manifest.setdefault("qa", []).append(
             {
                 "file": str(report_path),
                 "status": report["status"],
                 "video": str(video_path),
-                "sha256": digest,
+                "sha256": video_sha,
                 "timeline_version": timeline["version"],
                 "created_at": utc_now(),
             }

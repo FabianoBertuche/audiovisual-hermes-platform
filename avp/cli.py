@@ -395,6 +395,20 @@ def _cmd_publish(args: argparse.Namespace) -> int:
         latest = max(renders, key=lambda item: str(item.get("created_at") or ""))
         artifact = latest["sha256"]
 
+    qa_matches = [
+        item for item in (project.manifest.get("qa") or [])
+        if item.get("sha256") == artifact
+    ]
+    if not qa_matches:
+        raise AVPError(
+            "Publicação bloqueada: nenhum QA registrado para este artefato. Rode `avp qa` primeiro."
+        )
+    last_qa = qa_matches[-1]
+    if last_qa.get("status") != "success":
+        raise AVPError(
+            f"Publicação bloqueada: último QA deste artefato está '{last_qa.get('status')}' (exige success)."
+        )
+
     adapter = PublishingAdapter(db_path=str(project.db_path))
     artifact_path = None
     if args.artifact is None:
