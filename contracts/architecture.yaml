@@ -1,0 +1,43 @@
+# Arquitetura da Plataforma Audiovisual — Hermes Agent
+version: "1.0"
+platform: hermes_agent
+environment: windows
+scope: audiovisual_production_full
+autonomy: approval_required_for_publish
+architecture: hybrid
+
+layers:
+  - id: orchestration
+    components: [executive_director]
+  - id: specialists
+    components: [research, strategy, script, art_direction, production, editing, distribution, analytics]
+  - id: shared_services
+    components: [briefing, planning, project_management, assets, timeline, approvals, qa, versioning]
+  - id: adapters_tools
+    components: [melvynx, ffmpeg, ffprobe, python, nodejs, whisper_cpp, chromium, external_apis]
+  - id: persistence
+    components: [sqlite, media_storage, manifests, logs, cache, approval_history]
+  - id: governance
+    components: [security, client_isolation, permissions, budget, human_approval, audit]
+
+engine:
+  type: hybrid
+  primary_executor: ffmpeg
+  reuse: melvynx
+  own_layer: true
+  timeline_contract: schemas/timeline_schema.json
+
+media_generation:
+  providers_substitutable: true
+  image: [gpt_image, stability_ai]
+  video: [veo, runway]
+  voice: [elevenlabs]
+  music: [eleven_music, stable_audio]
+  stock: [pexels, pixabay]
+
+principles:
+  - hermes_decides_what
+  - engine_executes_how
+  - qa_verifies_result
+  - no_specialist_publishes
+  - originals_never_overwritten

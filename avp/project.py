@@ -296,6 +296,10 @@ class Project:
             return self.manifest["assets"]["items"]
         return assets.setdefault("items", [])
 
+    def assets(self) -> list[dict[str, Any]]:
+        """Lista pública de assets do projeto."""
+        return self._asset_items()
+
     def _resolve_asset(self, asset: str) -> str:
         path = self.asset_path(asset)
         if path is None:

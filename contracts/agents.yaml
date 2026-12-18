@@ -1,0 +1,64 @@
+# Definição dos 9 papéis (Diretor + 8 especialistas)
+version: "1.0"
+agents:
+  - id: executive_director
+    name: Diretor Executivo
+    mission: Interpretar demandas, planejar, delegar, coordenar e controlar aprovações.
+    origin: hermes
+    can_publish: false
+    tools: [orchestration, approvals, project_management]
+
+  - id: research
+    name: Pesquisa e Inteligência
+    mission: Descobrir oportunidades, pesquisar mercados, referências e fontes confiáveis.
+    origin: [ravsau, pedram, jake, melvynx]
+    deliverable: research_report
+
+  - id: strategy
+    name: Estratégia Editorial
+    mission: Transformar pesquisa em plano de comunicação e produção.
+    origin: [ravsau, pedram]
+    deliverable: creative_plan
+
+  - id: script
+    name: Roteiro e Narrativa
+    mission: Desenvolver conteúdo verbal e narrativo (longo, curto, comercial, institucional).
+    origin: [jake, pedram, ravsau, melvynx]
+    deliverable: script
+
+  - id: art_direction
+    name: Direção de Arte
+    mission: Garantir unidade estética, thumbnails, identidade e assets visuais.
+    origin: [pedram, ravsau]
+    deliverable: visual_guide_assets
+
+  - id: production
+    name: Produção Audiovisual
+    mission: Preparar e gerar materiais audiovisuais e assets.
+    origin: [melvynx]
+    deliverable: raw_materials
+
+  - id: editing
+    name: Edição e Pós-produção
+    mission: Montar, editar, legendar, tratar áudio e renderizar.
+    origin: [melvynx]
+    deliverable: final_video
+
+  - id: distribution
+    name: Distribuição
+    mission: Preparar metadados, formatos, canais e publicação (após aprovação).
+    origin: [social_media_skills, melvynx, pedram, jake]
+    can_publish: approval_required
+    deliverable: publishing_package
+
+  - id: analytics
+    name: Análise e Otimização
+    mission: Avaliar retenção, desempenho, qualidade e recomendar melhorias.
+    origin: [jake, pedram, ravsau]
+    deliverable: performance_report
+
+rules:
+  - editing_has_no_publish_credentials
+  - distribution_cannot_alter_approved_version
+  - research_cannot_access_other_clients_private_files
+  - no_agent_publishes_without_human_approval

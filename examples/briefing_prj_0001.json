@@ -1,0 +1,44 @@
+{
+  "project_type": "commercial_video",
+  "client": "Cliente Exemplo",
+  "objective": "Apresentar o produto principal em 30 segundos, com corte vertical para redes",
+  "target_audience": "Público brasileiro 25-45, interessado em produtividade",
+  "deliverables": [
+    {
+      "type": "video",
+      "platform": "youtube",
+      "aspect_ratio": "16:9",
+      "resolution": "1920x1080"
+    },
+    {
+      "type": "short_video",
+      "platform": "instagram",
+      "aspect_ratio": "9:16",
+      "resolution": "1080x1920"
+    }
+  ],
+  "brand": {
+    "name": "Cliente Exemplo",
+    "visual_identity": "Azul petróleo, branco, tipografia sans geométrica",
+    "tone_of_voice": "Direto, técnico e próximo"
+  },
+  "briefing": {
+    "confirmed": [
+      "O produto já está pronto para lançamento",
+      "Há 3 minutos de material bruto autorizado",
+      "A marca não permite uso de música comercial"
+    ],
+    "hypotheses": [
+      "O público responde mais a demonstração prática do que a depoimento"
+    ],
+    "pending": [
+      "Quem aprova a prévia final",
+      "Orçamento de geradores de voz/vídeo"
+    ],
+    "restrictions": [
+      "Sem marca concorrente",
+      "Legenda obrigatória para acessibilidade"
+    ]
+  },
+  "notes": "Exemplo para explicar o fluxo; não é um briefing de cliente real."
+}

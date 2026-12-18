@@ -1,0 +1,45 @@
+# Níveis de autonomia e gates de aprovação
+version: "1.0"
+
+autonomy_levels:
+  level_1_free:
+    - research_and_analyze
+    - draft_scripts_reports
+    - create_images_materials
+    - local_editing
+    - generate_preliminary_versions
+    - test_without_modifying_originals
+  level_2_approval:
+    - replace_original_files
+    - change_approved_visual_identity
+    - use_paid_services
+    - upload_to_external_services
+    - change_account_settings
+  level_3_explicit_authorization:
+    - publish_videos
+    - schedule_publications
+    - reply_comments_on_behalf
+    - delete_videos_or_posts
+    - public_channel_changes
+
+resource_permissions:
+  public_research: automatic
+  authorized_asset_analysis: automatic
+  script_creation: automatic
+  production_planning: automatic
+  preview_render: automatic
+  final_render: per_project_authorization
+  scope_or_budget_change: human_approval
+  publish_credentials_access: distribution_service_only
+  external_publication: human_approval_required
+  delete_originals: blocked_by_default
+
+approval_gates:
+  - id: briefing
+  - id: concept_and_script
+  - id: preview
+  - id: final_material
+  - id: publication
+
+audit:
+  track: [requester, executing_agent, tool_used, files_changed, approval_that_released]

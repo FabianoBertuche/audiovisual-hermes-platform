@@ -1,0 +1,96 @@
+# Registro de skills consolidadas (capacidade, não nome/estrutura original)
+# Fonte: 02_MATRIZ_DE_FUSAO.md, 04_FONTES_E_REPOSITORIOS_ORIGINAIS.md e
+# contracts/skills_registry.yaml. Os cinco repos de origem declaram MIT.
+# Status pending_validation até validação contra os repositórios reais.
+
+version: "1.0"
+integration_methods: [incorporate, adapted, merged, rebuilt, discarded]
+
+skills:
+  - skill_id: research_niche
+    name: Pesquisa de nicho/posicionamento
+    origin_repository: ravsau/youtuber-skills
+    original_skill: youtube-lane
+    integration_method: incorporate
+    target_agent: research
+    license: MIT
+    status: pending_validation
+
+  - skill_id: video_retention_analysis
+    name: Análise de retenção e outliers
+    origin_repository: jakeschincariol/youtube-agent-skill
+    original_skill: yt-retention
+    integration_method: adapted
+    target_agent: analytics
+    dependencies: [transcript, video_segments]
+    permissions:
+      read_assets: true
+      modify_assets: false
+      publish: false
+    license: MIT
+    status: pending_validation
+    notes: "Heurística de retenção não deve ser apresentada como previsão garantida."
+
+  - skill_id: youtube_packaging
+    name: Embalagem (título, thumbnail, descrição)
+    origin_repository: ravsau/youtuber-skills
+    original_skill: youtube-packaging
+    integration_method: incorporate
+    target_agent: strategy
+    license: MIT
+    status: pending_validation
+
+  - skill_id: short_editing
+    name: Edição de short vertical
+    origin_repository: melvynx/video-agent-skills
+    original_skill: short-editing
+    integration_method: adapted
+    target_agent: editing
+    dependencies: [nodejs20, chromium, ffmpeg, whisper_cpp]
+    license: MIT
+    status: pending_validation
+
+  - skill_id: publishing_package
+    name: Pacote de publicação + validadores
+    origin_repository: social-media-skills/youtube-skill
+    original_skill: youtube-skill
+    integration_method: merged
+    target_agent: distribution
+    permissions:
+      publish: false
+    license: MIT
+    status: pending_validation
+
+  - skill_id: script_audiovisual
+    name: Roteiro audiovisual/studio script
+    origin_repository: melvynx/video-agent-skills
+    original_skill: studio-script
+    integration_method: adapted
+    target_agent: script
+    license: MIT
+    status: pending_validation
+
+  - skill_id: hook_score
+    name: Escore de hook (com ressalva metodológica)
+    origin_repository: jakeschincariol/youtube-agent-skill
+    original_skill: hookscore
+    integration_method: adapted
+    target_agent: script
+    dependencies: [transcript]
+    license: MIT
+    status: pending_validation
+    notes: "Não prever desempenho com segurança; usar como hipótese."
+
+  - skill_id: broll_organizer
+    name: Organização/B-roll com controle de metadados (GPS)
+    origin_repository: melvynx/video-agent-skills
+    original_skill: broll
+    integration_method: adapted
+    target_agent: production
+    dependencies: [ffprobe]
+    license: MIT
+    status: pending_validation
+
+discarded:
+  - { origin: melvynx/video-agent-skills, skill: steal, reason: copyright_risk }
+  - { origin: melvynx/video-agent-skills, skill: pourquoi-acheter-editing-ia-pro, reason: promotional_out_of_scope }

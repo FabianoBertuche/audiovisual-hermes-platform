@@ -1,0 +1,31 @@
+# Matriz de integração dos 5 repositórios
+version: "1.0"
+repositories:
+  - id: pedram
+    repo: pedrambuilds/youtube-agent-skill
+    primary_dest: [research, script, art_direction, analytics]
+    treatment: adapt_and_consolidate
+    license: MIT
+  - id: jake
+    repo: jakeschincariol/youtube-agent-skill
+    primary_dest: [script, analytics, editing]
+    treatment: adapt_scripts_and_rules
+    license: MIT
+  - id: ravsau
+    repo: ravsau/youtuber-skills
+    primary_dest: [research, strategy, analytics]
+    treatment: incorporate_strategic_modules
+    license: MIT
+  - id: social
+    repo: social-media-skills/youtube-skill
+    primary_dest: [distribution]
+    treatment: split_functions_optional_publish
+    license: MIT
+  - id: melvynx
+    repo: melvynx/video-agent-skills
+    primary_dest: [production, editing, distribution]
+    treatment: adapter_and_validate_windows
+    license: MIT
+
+duplicates_policy: one_consolidated_skill_with_provenance
+preserve: capability_not_original_name_or_structure

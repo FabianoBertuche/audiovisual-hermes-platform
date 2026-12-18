@@ -399,9 +399,10 @@ class FFmpegAdapter:
 
         # --- legendas (queima do primeiro track de legenda disponível)
         subtitle_warning: str | None = None
-        if subtitle_tracks:
+        active_subtitles = [t for t in subtitle_tracks if t.get("clips")]
+        if active_subtitles:
             merged, warnings = _merge_subtitle_clips(
-                list(subtitle_tracks[0]["clips"]), resolver, workdir
+                list(active_subtitles[0]["clips"]), resolver, workdir
             )
             subtitle_warning = "; ".join(warnings) if warnings else None
             parts.append(

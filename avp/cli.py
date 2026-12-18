@@ -264,7 +264,7 @@ def _cmd_timeline_add(args: argparse.Namespace) -> int:
         }
     )
     # Mantém a referência canônica: ID do asset quando possível.
-    for item in project.manifest["assets"]:
+    for item in project.assets():
         if item["file_path"] == str(asset_path):
             track["clips"][-1]["asset"] = item["id"]
             break
