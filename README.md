@@ -1,5 +1,7 @@
 # Plataforma Audiovisual Inteligente (AVP) — Hermes Agent
 
+**Repositório:** https://github.com/FabianoBertuche/audiovisual-hermes-platform (público, para análise)
+
 Plataforma de produção audiovisual coordenada por IA, com **timeline própria**, motor
 FFmpeg, contratos validados por JSON Schema, persistência SQLite, QA automatizado,
 gates de aprovação humana e auditoria. Desenvolvida para o Hermes Agent em Windows.
